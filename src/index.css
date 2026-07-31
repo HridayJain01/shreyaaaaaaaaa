@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --paper: #fbf3e9;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-night font-sans text-ivory antialiased;
+    margin: 0;
+    overscroll-behavior-y: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* scroll is locked whenever an overlay owns the screen */
+  body.is-locked {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  ::selection {
+    background: rgba(217, 160, 168, 0.35);
+    color: #fbf5ee;
+  }
+
+  /* slim, warm scrollbar — desktop only affordance */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(184, 122, 133, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(184, 122, 133, 0.6);
+    }
+  }
+
+  button {
+    font: inherit;
+  }
+
+  /* Chapters overlap by a hair. Without this, Chrome composites each
+     section edge against the page background and leaves a visible
+     hairline between two colours that are meant to meet seamlessly. */
+  main > section + section {
+    margin-top: -1px;
+  }
+}
+
+@layer components {
+  /* ---------- surfaces ---------- */
+
+  .grain-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .vignette {
+    background: radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(21, 10, 16, 0.55) 100%);
+  }
+
+  .paper-surface {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(120% 80% at 50% 0%, rgba(255, 252, 245, 0.55), transparent 62%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.2'/%3E%3C/svg%3E");
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-warm {
+    background: linear-gradient(160deg, rgba(255, 246, 238, 0.8), rgba(255, 240, 234, 0.45));
+    border: 1px solid rgba(184, 122, 133, 0.18);
+    box-shadow: 0 24px 60px -32px rgba(58, 20, 36, 0.45);
+  }
+
+  /* ---------- type ---------- */
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0.35;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.62rem] font-light uppercase tracking-widest2 sm:text-[0.7rem];
+  }
+
+  .gold-text {
+    background-image: linear-gradient(100deg, #d9a85f 0%, #f4d9a0 45%, #d9a85f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- controls ---------- */
+
+  .cta {
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full px-7 py-3.5 font-sans text-sm font-light tracking-[0.14em] transition-colors duration-500;
+    min-height: 48px;
+  }
+
+  .cta-outline {
+    border: 1px solid rgba(242, 213, 216, 0.35);
+    color: #f7e9e6;
+  }
+  .cta-outline:hover {
+    border-color: rgba(244, 217, 160, 0.7);
+    color: #f8ecd9;
+  }
+
+  .cta-ink {
+    border: 1px solid rgba(106, 36, 56, 0.28);
+    color: #6a2438;
+  }
+  .cta-ink:hover {
+    border-color: rgba(106, 36, 56, 0.6);
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid rgba(244, 217, 160, 0.85);
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  .h-screen-safe {
+    height: 100vh;
+    height: 100svh;
+  }
+  .min-h-screen-safe {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .will-change-transform {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
